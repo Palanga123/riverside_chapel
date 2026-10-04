@@ -1,13 +1,23 @@
+import '../components/main.css';
+
 const Sermons = () => {
-    return(
-        <div className="h-80 w-full" id="hero">
-                <div className='w-full h-full' style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}>
-                    <div className='text-white text-center py-32'>
-                        <p className='text-5xl uppercase font-extrabold'>Sermons</p>
-                    </div>
+    return (
+        <>
+            {/* Hero banner */}
+            <div className="h-64 w-full" id="hero">
+                <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.55)' }}>
+                    <h1 className="text-4xl md:text-5xl uppercase font-extrabold text-white tracking-wide">Sermons</h1>
                 </div>
             </div>
-    )
-}
 
-export default Sermons
+            <div className="w-11/12 md:w-4/5 mx-auto my-16">
+                <h2 className="text-xl font-bold text-red-700 mb-6">Sermons</h2>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                    Sermon content coming soon. Stay tuned for our latest messages and teachings.
+                </p>
+            </div>
+        </>
+    );
+};
+
+export default Sermons;
