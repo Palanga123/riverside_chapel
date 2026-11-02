@@ -1,143 +1,117 @@
-import { FaFacebook, FaInstagram, FaPhone, FaEnvelope, FaYoutube } from 'react-icons/fa';
-import { FaLocationDot } from 'react-icons/fa6';
-import { NavLink } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import { FaFacebook, FaInstagram, FaPhone, FaEnvelope, FaYoutube, FaTwitter } from 'react-icons/fa';
+import { FaLocationDot, FaClock } from 'react-icons/fa6';
 
 const Footer = () => {
-
-    const quickLinks = [
-        { name: 'Home',       href: '/#hero' },
-        { name: 'Ministries', href: '/ministries#hero' },
-        { name: 'Sermons',    href: '/sermons#hero' },
-        { name: 'About Us',   href: '/about#hero' },
-    ];
-
-    const ministryLinks = [
-        "Men's Ministry",
-        "Women's Ministry",
-        "Children's Ministry",
-        "Young People's Ministry",
-        "Music Ministry",
-        "Outreach Ministry",
-    ];
-
     return (
-        <footer className="w-full bg-gray-900 text-gray-400 text-sm">
-
-            {/* Main grid */}
-            <div className="w-11/12 md:w-4/5 mx-auto py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
-
-                {/* Column 1 — Brand + about */}
-                <div className="md:col-span-1">
-                    <img src={logo} alt="Riverside Chapel" className="h-20 w-auto object-contain mb-4 brightness-0 invert" />
-                    <p className="text-gray-400 text-xs leading-relaxed mb-6">
-                        Our mission is to preach Christ and Him crucified, making disciples
-                        and building a community rooted in the Word of God.
-                    </p>
-                    {/* Social icons */}
-                    <div className="flex items-center gap-3 mt-2">
-                        <a href="https://facebook.com/profile.php?id=100089700964105&mibextid=ZbWKwl"
-                           target="_blank" rel="noreferrer"
-                           className="w-8 h-8 rounded-full bg-gray-700 hover:bg-red-700 flex items-center justify-center transition-colors">
-                            <FaFacebook className="text-white text-sm" />
-                        </a>
-                        <a href="#"
-                           className="w-8 h-8 rounded-full bg-gray-700 hover:bg-red-700 flex items-center justify-center transition-colors">
-                            <FaInstagram className="text-white text-sm" />
-                        </a>
-                        <a href="#"
-                           className="w-8 h-8 rounded-full bg-gray-700 hover:bg-red-700 flex items-center justify-center transition-colors">
-                            <FaYoutube className="text-white text-sm" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Column 2 — Quick Links */}
+        <footer className="w-full bg-[#24335c] text-gray-300 text-sm" id="contact">
+            {/* Main content grid */}
+            <div className="w-11/12 md:w-4/5 mx-auto py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
+                
+                {/* Column 1: Contact Us */}
                 <div>
-                    <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-5">
-                        Quick Links
-                    </h4>
-                    <ul className="flex flex-col gap-3">
-                        {quickLinks.map(link => (
-                            <li key={link.name}>
-                                <NavLink to={link.href}
-                                    className="text-gray-400 hover:text-red-400 transition-colors text-xs flex items-center gap-2">
-                                    <span className="w-1 h-1 rounded-full bg-red-600 inline-block"></span>
-                                    {link.name}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
-                {/* Column 3 — Ministries */}
-                <div>
-                    <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-5">
-                        Ministries
-                    </h4>
-                    <ul className="flex flex-col gap-3">
-                        {ministryLinks.map(m => (
-                            <li key={m}>
-                                <NavLink to="/ministries#hero"
-                                    className="text-gray-400 hover:text-red-400 transition-colors text-xs flex items-center gap-2">
-                                    <span className="w-1 h-1 rounded-full bg-red-600 inline-block"></span>
-                                    {m}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
-                {/* Column 4 — Contact */}
-                <div id="contact">
-                    <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-5">
+                    <h4 className="text-white font-extrabold uppercase tracking-widest text-xs mb-6 flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-red-500"></span>
                         Contact Us
                     </h4>
-                    <ul className="flex flex-col gap-4">
+                    <ul className="flex flex-col gap-3.5 text-xs">
                         <li>
-                            <a href="tel:+260763959660"
-                               className="flex items-start gap-3 hover:text-red-400 transition-colors group">
-                                <FaPhone className="text-red-600 mt-0.5 shrink-0 group-hover:text-red-400" />
-                                <span className="text-xs">+260 763 959 660</span>
+                            <a href="tel:+260763959660" className="flex items-center gap-3 hover:text-white transition-colors">
+                                <FaPhone className="text-red-400 shrink-0 text-sm" />
+                                <span>+260 763 959 660</span>
                             </a>
                         </li>
                         <li>
-                            <a href="tel:+260974323234"
-                               className="flex items-start gap-3 hover:text-red-400 transition-colors group">
-                                <FaPhone className="text-red-600 mt-0.5 shrink-0 group-hover:text-red-400" />
-                                <span className="text-xs">+260 974 323 234</span>
+                            <a href="tel:+260974323234" className="flex items-center gap-3 hover:text-white transition-colors">
+                                <FaPhone className="text-red-400 shrink-0 text-sm" />
+                                <span>+260 974 323 234</span>
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:riversidechapel@gmail.com"
-                               className="flex items-start gap-3 hover:text-red-400 transition-colors group">
-                                <FaEnvelope className="text-red-600 mt-0.5 shrink-0 group-hover:text-red-400" />
-                                <span className="text-xs">riversidechapel@gmail.com</span>
+                            <a href="mailto:riversidechapel@gmail.com" className="flex items-center gap-3 hover:text-white transition-colors">
+                                <FaEnvelope className="text-red-400 shrink-0 text-sm" />
+                                <span>riversidechapel@gmail.com</span>
                             </a>
                         </li>
                         <li className="flex items-start gap-3">
-                            <FaLocationDot className="text-red-600 mt-0.5 shrink-0" />
-                            <span className="text-xs">Kaminda Drive, Riverside, Kitwe, Zambia</span>
+                            <FaLocationDot className="text-red-400 shrink-0 mt-0.5 text-sm" />
+                            <span>Kaminda Drive, Riverside, Kitwe, Zambia</span>
                         </li>
                     </ul>
+                </div>
 
-                    {/* Service times mini block */}
-                    <div className="mt-6 pt-5 border-t border-gray-800">
-                        <p className="text-white text-xs font-bold uppercase tracking-wider mb-3">Service Times</p>
-                        <p className="text-xs text-gray-400 leading-relaxed">
-                            Sunday Bible Class — 9:00 AM<br />
-                            Sunday Service — 10:00 AM<br />
-                            Holy Communion — 1:00 PM (Biweekly)
-                        </p>
+                {/* Column 2: Service Times */}
+                <div>
+                    <h4 className="text-white font-extrabold uppercase tracking-widest text-xs mb-6 flex items-center gap-2">
+                        <FaClock className="text-red-400 text-xs" />
+                        Service Times
+                    </h4>
+                    <ul className="flex flex-col gap-2.5 text-xs text-gray-300">
+                        <li className="flex justify-between border-b border-blue-900/50 pb-2">
+                            <span className="font-semibold text-white">Sunday Bible Class</span>
+                            <span className="text-red-300 font-medium">9:00 AM</span>
+                        </li>
+                        <li className="flex justify-between border-b border-blue-900/50 pb-2">
+                            <span className="font-semibold text-white">Main Worship Service</span>
+                            <span className="text-red-300 font-medium">10:00 AM</span>
+                        </li>
+                        <li className="flex justify-between border-b border-blue-900/50 pb-2">
+                            <span className="font-semibold text-white">Holy Communion</span>
+                            <span className="text-red-300 font-medium">1:00 PM (Biweekly)</span>
+                        </li>
+                        <li className="flex justify-between pb-1">
+                            <span className="font-semibold text-white">Midweek Prayer</span>
+                            <span className="text-red-300 font-medium">Wed - 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Column 3: Connect With Us */}
+                <div>
+                    <h4 className="text-white font-extrabold uppercase tracking-widest text-xs mb-4">
+                        Connect With Us
+                    </h4>
+                    <p className="text-xs text-gray-300 leading-relaxed mb-6">
+                        Stay connected with our church family throughout the week for daily encouragement, announcements, and sermon clips.
+                    </p>
+                    <div className="flex items-center gap-3">
+                        <a
+                            href="https://facebook.com/profile.php?id=100089700964105&mibextid=ZbWKwl"
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="Facebook"
+                            className="w-10 h-10 rounded-full bg-white/10 hover:bg-red-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
+                        >
+                            <FaFacebook className="text-base" />
+                        </a>
+                        <a
+                            href="#"
+                            aria-label="Instagram"
+                            className="w-10 h-10 rounded-full bg-white/10 hover:bg-red-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
+                        >
+                            <FaInstagram className="text-base" />
+                        </a>
+                        <a
+                            href="#"
+                            aria-label="Twitter / X"
+                            className="w-10 h-10 rounded-full bg-white/10 hover:bg-red-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
+                        >
+                            <FaTwitter className="text-base" />
+                        </a>
+                        <a
+                            href="#"
+                            aria-label="YouTube"
+                            className="w-10 h-10 rounded-full bg-white/10 hover:bg-red-700 text-white flex items-center justify-center transition-all duration-300 hover:scale-105"
+                        >
+                            <FaYoutube className="text-base" />
+                        </a>
                     </div>
                 </div>
             </div>
 
-            {/* Divider */}
-            <div className="border-t border-gray-800">
-                <div className="w-11/12 md:w-4/5 mx-auto py-5 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            {/* Bottom copyright bar */}
+            <div className="border-t border-blue-900/60 bg-[#1a2544]/60">
+                <div className="w-11/12 md:w-4/5 mx-auto py-5 text-center text-xs text-gray-400">
                     <p>Copyright &copy; {new Date().getFullYear()} Riverside Chapel. All rights reserved.</p>
-                    <p>Kitwe, Zambia</p>
                 </div>
             </div>
         </footer>
