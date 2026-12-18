@@ -12,28 +12,23 @@ const Ministries = () => {
     ];
 
     return (
-        <>
-            {/* Hero banner */}
-            <div className="h-64 w-full" id="hero">
-                <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.55)' }}>
-                    <h1 className="text-4xl md:text-5xl uppercase font-extrabold text-white tracking-wide">Ministries</h1>
-                </div>
-            </div>
-
+        <div className="w-full bg-white text-gray-800 font-sans">
             {/* Content */}
-            <div className="w-11/12 md:w-4/5 mx-auto my-16">
-                <div className="mb-10">
-                    <h2 className="text-xl font-bold text-red-700 mb-2">Ministries</h2>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                        As a church, we have ministries that operate for the growth of individuals. We believe have
-                        these ministries for the growth of individuals. We create space for discipleship and make
+            <div className="w-11/12 md:w-4/5 mx-auto pt-12 pb-16">
+                <div className="mb-10 pb-6 border-b border-gray-100">
+                    <span className="inline-block text-[#a81d1d] text-sm font-bold uppercase mb-2">
+                        Serve &amp; Connect
+                    </span>
+                    <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Ministries</h1>
+                    <p className="text-gray-600 text-sm leading-relaxed max-w-2xl">
+                        As a church, we have ministries that operate for the growth of individuals. We create space for discipleship and make
                         memories together.
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
                     {ministries.map((ministry) => (
-                        <div key={ministry.id} className="rounded overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div key={ministry.id} className="rounded overflow-hidden border border-gray-100">
                             {/* Church image placeholder */}
                             <div className="w-full h-40" id="hero"></div>
                             <div className="p-3 bg-gray-50">
@@ -44,7 +39,7 @@ const Ministries = () => {
                     ))}
                 </div>
             </div>
-        </>
+        </div>
     );
 };
 

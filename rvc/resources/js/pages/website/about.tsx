@@ -1,5 +1,3 @@
-import '@/components/main.css';
-
 const About = () => {
 
     const tabs = [
@@ -9,16 +7,17 @@ const About = () => {
     ];
 
     return (
-        <>
-            {/* Hero banner */}
-            <div className="h-64 w-full" id="hero">
-                <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.55)' }}>
-                    <h1 className="text-4xl md:text-5xl uppercase font-extrabold text-white tracking-wide">About Us</h1>
-                </div>
+        <div className="w-full bg-white text-gray-800 font-sans">
+            {/* Page header */}
+            <div className="w-11/12 md:w-4/5 mx-auto pt-12 pb-6 border-b border-gray-100">
+                <span className="inline-block text-[#a81d1d] text-sm font-bold uppercase mb-2">
+                    Who We Are
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">About Us</h1>
             </div>
 
             {/* Tab nav */}
-            <div className="w-11/12 md:w-4/5 mx-auto mt-12 mb-2">
+            <div className="w-11/12 md:w-4/5 mx-auto mt-8 mb-2">
                 <div className="flex items-center gap-8 border-b border-gray-200 pb-0">
                     {tabs.map((tab, i) => (
                         <button
@@ -43,7 +42,7 @@ const About = () => {
                     aut fugiat, ut explicabo molestias sed alias aliquid similique iusto voluptatem.
                 </p>
             </div>
-        </>
+        </div>
     );
 };
 

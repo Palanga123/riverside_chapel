@@ -6,6 +6,9 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Sermons from './pages/Sermons'
 import Ministries from './pages/Ministries'
 import About from './pages/About'
+import Contact from './pages/Contact'
+import Events from './pages/Events'
+import Articles from './pages/Articles'
 
 function App() {
     return (
@@ -17,6 +20,10 @@ function App() {
                     <Route path="/sermons" element={<Sermons />} />
                     <Route path="/ministries" element={<Ministries />} />
                     <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/events" element={<Events />} />
+                    <Route path="/articles" element={<Articles />} />
+                    <Route path="/articles/:slug" element={<Articles />} />
                 </Routes>
             </main>
             <Footer />

@@ -1,34 +1,48 @@
 import { FaBars, FaChurch, FaUser } from "react-icons/fa";
 import { FaX } from "react-icons/fa6";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo_2.png";
 
 const Header = () => {
     const [showContent, setShowContent] = useState(false);
 
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") setShowContent(false);
+        };
+        if (showContent) {
+            document.body.style.overflow = "hidden";
+            window.addEventListener("keydown", handleKeyDown);
+        } else {
+            document.body.style.overflow = "";
+        }
+        return () => {
+            document.body.style.overflow = "";
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [showContent]);
+
     const links = [
         { id: 1, name: "Home",       href: "/#hero" },
-        { id: 2, name: "About Us",   href: "/about#hero" },
-        { id: 3, name: "Ministries", href: "/ministries#hero" },
-        { id: 4, name: "Sermons",    href: "/sermons#hero" },
-        { id: 5, name: "Articles",   href: "/#articles" },
-        { id: 6, name: "Contact",    href: "/#contact" },
+        { id: 2, name: "About Us",   href: "/about" },
+        { id: 3, name: "Ministries", href: "/ministries" },
+        { id: 4, name: "Sermons",    href: "/sermons" },
+        { id: 5, name: "Articles",   href: "/articles" },
+        { id: 6, name: "Events",     href: "/events" },
+        { id: 7, name: "Reach Out to Us",    href: "/contact#hero" },
     ];
 
     return (
-        <header className="w-full sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
-            <div className="w-11/12 md:w-4/5 mx-auto flex items-center justify-between h-20">
+        <header className="w-full sticky top-0 z-50 bg-white border-b border-gray-100">
+            <div className="w-11/12 md:w-4/5 mx-auto flex items-center justify-between h-24">
 
                 {/* Logo & Church Name */}
                 <NavLink to="/#hero" className="flex items-center gap-3">
                     <img src={logo} alt="Riverside Chapel" className="h-12 w-auto object-contain" />
                     <div>
-                        <span className="font-extrabold text-xl tracking-tight text-gray-900 block leading-tight">
+                        <span className="font-medium md:font-bold md:text-2xl text-gray-900 block">
                             Riverside Chapel
-                        </span>
-                        <span className="text-[10px] tracking-widest text-red-700 uppercase font-bold block">
-                            Preaching Christ Crucified
                         </span>
                     </div>
                 </NavLink>
@@ -41,10 +55,10 @@ const Header = () => {
                                 key={link.id}
                                 to={link.href}
                                 className={({ isActive }) =>
-                                    `px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors rounded-md ${
+                                    `px-4 py-2 text- font-medium upperase transition-colors rounded-md ${
                                         isActive
-                                            ? "text-red-700 font-bold bg-red-50/70"
-                                            : "text-gray-600 hover:text-red-700 hover:bg-gray-50"
+                                            ? "underline decoration-2 decoration-red-600/50 underline-offset-8"
+                                            : "text-gray-800 hover:text-red-700 hover:bg-gray-50"
                                     }`
                                 }
                             >
@@ -55,7 +69,7 @@ const Header = () => {
 
                     <a
                         href="/#membership"
-                        className="inline-flex items-center gap-2 bg-[#24335c] hover:bg-[#1a2544] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded transition-colors shadow-sm"
+                        className="inline-flex hidden items-center gap-2 bg-[#24335c] hover:bg-[#1a2544] text-white text-xs font-bold uppercase px-4 py-2.5 rounded transition-colors"
                     >
                         <FaUser className="text-[11px]" />
                         Member Portal
@@ -66,7 +80,7 @@ const Header = () => {
                 <div className="flex items-center gap-3 lg:hidden">
                     <a
                         href="/#membership"
-                        className="bg-[#24335c] text-white text-xs font-bold p-2.5 rounded"
+                        className="hidden bg-[#24335c] text-white text-xs font-bold p-2.5 rounded"
                     >
                         <FaUser />
                     </a>
@@ -74,36 +88,60 @@ const Header = () => {
                         className="p-2 text-gray-700 hover:text-red-700 transition-colors"
                         onClick={() => setShowContent(!showContent)}
                         aria-label="Toggle Navigation"
+                        aria-expanded={showContent}
                     >
                         {showContent ? <FaX className="text-lg" /> : <FaBars className="text-lg" />}
                     </button>
                 </div>
             </div>
 
-            {/* Mobile Dropdown */}
-            {showContent && (
-                <div className="lg:hidden bg-white border-t border-gray-100 px-6 py-4 shadow-lg animate-fadeIn">
-                    <div className="flex flex-col gap-2">
-                        {links.map((link) => (
-                            <NavLink
-                                key={link.id}
-                                to={link.href}
-                                onClick={() => setShowContent(false)}
-                                className="block py-2.5 text-xs font-bold uppercase tracking-widest text-gray-700 hover:text-red-700 hover:bg-red-50/50 px-3 rounded transition-colors"
-                            >
-                                {link.name}
-                            </NavLink>
-                        ))}
-                        <a
-                            href="/#membership"
-                            onClick={() => setShowContent(false)}
-                            className="mt-2 text-center bg-[#24335c] hover:bg-[#1a2544] text-white text-xs font-bold uppercase tracking-wider py-3 rounded transition-colors"
-                        >
-                            Member Portal
-                        </a>
-                    </div>
+            {/* Mobile Backdrop */}
+            <div
+                onClick={() => setShowContent(false)}
+                aria-hidden="true"
+                className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 lg:hidden ${
+                    showContent ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+                }`}
+            />
+
+            {/* Mobile Slide-In Drawer (Right to Left) */}
+            <aside
+                aria-hidden={!showContent}
+                className={`fixed top-0 right-0 z-50 h-full w-72 max-w-[80vw] bg-white border-l border-gray-200 flex flex-col transform transition-transform duration-300 ease-in-out lg:hidden ${
+                    showContent ? "translate-x-0" : "translate-x-full"
+                }`}
+            >
+                <div className="h-20 px-6 flex items-center justify-between border-b border-gray-100">
+                    <span className="text-base text-gray-900">Menu</span>
+                    <button
+                        className="p-2 text-gray-700 hover:text-red-700 transition-colors"
+                        onClick={() => setShowContent(false)}
+                        aria-label="Close Navigation"
+                    >
+                        <FaX className="text-lg" />
+                    </button>
                 </div>
-            )}
+
+                <nav className="flex flex-col gap-2 px-6 py-6 overflow-y-auto flex-1">
+                    {links.map((link) => (
+                        <NavLink
+                            key={link.id}
+                            to={link.href}
+                            onClick={() => setShowContent(false)}
+                            className="block py-2.5 text-sm uppercase text-gray-700 hover:text-red-700 hover:bg-red-50/50 px-3 rounded transition-colors"
+                        >
+                            {link.name}
+                        </NavLink>
+                    ))}
+                    <a
+                        href="/#membership"
+                        onClick={() => setShowContent(false)}
+                        className="mt-4 text-center bg-[#24335c] hover:bg-[#1a2544] text-white text-xs font-bold uppercase py-3 rounded transition-colors"
+                    >
+                        Member Portal
+                    </a>
+                </nav>
+            </aside>
         </header>
     );
 };
