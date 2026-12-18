@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { Globe, LayoutGrid, Phone, UserCheck, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -22,18 +22,28 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    {
+        title: 'Ministries',
+        href: '/dashboard/ministries',
+        icon: Users,
+    },
+    {
+        title: 'Leaders',
+        href: '/dashboard/leaders',
+        icon: UserCheck,
+    },
+    {
+        title: 'Contact Details',
+        href: '/dashboard/contacts',
+        icon: Phone,
+    },
 ];
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        title: 'View Live Website',
+        href: '/',
+        icon: Globe,
     },
 ];
 
