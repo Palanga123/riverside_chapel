@@ -84,7 +84,7 @@ export const articlesData = [
         slug: "finding-peace-in-uncertain-times",
         tag: "DEVOTIONAL",
         title: "Finding Peace in Uncertain Times",
-        author: "Pastor Sarah Wilson",
+        author: "Elder Emmanuel Mbambiko",
         date: "March 28, 2025",
         readTime: "4 min read",
         featured: false,

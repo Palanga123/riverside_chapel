@@ -21,13 +21,13 @@ const GOOGLE_MAPS_DIRECTIONS_URL =
 const phoneNumbers = [
     {
         label: "Church Office",
-        display: "+260 763 959 660",
-        href: "tel:+260763959660",
+        display: "+260 760 123 456",
+        href: "tel:+260760123456",
     },
     {
         label: "Pastoral Care & Inquiries",
-        display: "+260 974 323 234",
-        href: "tel:+260974323234",
+        display: "+260 970 123 456",
+        href: "tel:+260970123456",
     },
 ];
 

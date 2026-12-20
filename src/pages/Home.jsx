@@ -13,11 +13,10 @@ import sermon1 from '../assets/sermon1.png';
 import sermon2 from '../assets/sermon2.png';
 import sermon3 from '../assets/sermon3.png';
 import leader1 from '../assets/leader1.png';
-import leader2 from '../assets/leader2.png';
 import leader3 from '../assets/leader3.png';
 import leader4 from '../assets/leader4.png';
-import leader5 from '../assets/leader5.png';
-import sanctuaryPhoto from '../assets/pexels-nikko-tan-12261-133699.jpg';
+import leader6 from '../assets/leader6.png';
+import leaderElder5 from '../assets/leader_elder5.jpg';
 
 // ─────────────────────────────────────────────
 // Data Definitions matching design mockup
@@ -154,56 +153,47 @@ const leaders = [
     {
         id: 1,
         img: leader1,
-        name: "Pastor John Smith",
-        role: "Senior Pastor",
-        bio: "Pastor John has served Riverside Chapel for over 15 years with a passion for preaching the Word of God and discipling families.",
-        email: "john.smith@riverside.org",
-        phone: "+260 974 323 234"
+        name: "Pastor Andrew Sitali",
+        role: "Pastor & Elder",
+        bio: "Serving Riverside Chapel in the preaching and teaching of God's Word, shepherding the congregation, and discipling families in Christ.",
+        email: "riversidechapel@gmail.com",
+        phone: "+260 763 959 660"
     },
     {
         id: 2,
-        img: leader2,
-        name: "Pastor Sarah Wilson",
-        role: "Associate Pastor & Counseling",
-        bio: "Dedicated to pastoral care, women's ministry, and fostering supportive community across all generations.",
-        email: "sarah.wilson@riverside.org",
-        phone: "+260 974 323 235"
+        img: leader3,
+        name: "Elder Chewe Kambole",
+        role: "Elder",
+        bio: "Committed to spiritual oversight, prayer, biblical counsel, and strengthening fellowship across the Riverside Chapel family.",
+        email: "riversidechapel@gmail.com",
+        phone: "+260 763 959 660"
     },
     {
         id: 3,
-        img: leader3,
-        name: "Pastor Michael Brown",
-        role: "Youth & Education Pastor",
-        bio: "Focusing on mentoring the next generation and leading dynamic youth programs with sound biblical grounding.",
-        email: "michael.brown@riverside.org",
-        phone: "+260 974 323 236"
+        img: leaderElder5,
+        name: "Elder Emmanuel Mbambiko",
+        role: "Elder",
+        bio: "Dedicated to teaching sound doctrine, pastoral visitation, and guiding believers to grow in maturity and faithfulness.",
+        email: "riversidechapel@gmail.com",
+        phone: "+260 763 959 660"
     },
     {
         id: 4,
         img: leader4,
-        name: "Rev. David Thompson",
-        role: "Worship & Arts Director",
-        bio: "Passionate about leading heartfelt, Christ-centered worship that invites the congregation into God's presence.",
-        email: "david.thompson@riverside.org",
-        phone: "+260 974 323 237"
+        name: "Elder Bill Kachusha",
+        role: "Elder",
+        bio: "Serving the body of Christ through elder leadership, mentoring men and families, and supporting church outreach in Kitwe.",
+        email: "riversidechapel@gmail.com",
+        phone: "+260 763 959 660"
     },
     {
         id: 5,
-        img: leader5,
-        name: "Deacon Martinez",
-        role: "Head of Administration & Outreach",
-        bio: "Overseeing church operations, community outreach, and ensuring all visitors feel welcomed and supported.",
-        email: "deacon.martinez@riverside.org",
-        phone: "+260 974 323 238"
-    },
-    {
-        id: 6,
-        img: sanctuaryPhoto,
-        name: "Elder Robert Miller",
-        role: "Senior Elder & Pastoral Care",
-        bio: "Serving the church for over two decades through prayer, elder mentorship, and pastoral visitation.",
-        email: "robert.miller@riverside.org",
-        phone: "+260 974 323 239"
+        img: leader6,
+        name: "Elder Mwala Sheba",
+        role: "Elder",
+        bio: "Devoted to the ministry of prayer, guarding biblical truth, and caring faithfully for the flock at Riverside Chapel.",
+        email: "riversidechapel@gmail.com",
+        phone: "+260 763 959 660"
     },
 ];
 
